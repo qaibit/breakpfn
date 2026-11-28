@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or replication archive, please cite the accompanying paper."
+title: "Amortized Contextual Inference, Ratchet Pollution, and the Quasi-Pivotal Representation Bottleneck in Cross-Sectional Structural Break Detection"
+authors:
+  - family-names: "Hernández Balladares"
+    given-names: "Darío"
+    email: "d.hernandez@qaibit.com"
+    affiliation: "Qaibit Research and Innovation, Paseo de la Castellana 257, 28046 Madrid, Spain"
+date-released: 2026-11-28
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/qaibit/breakpfn"
+keywords:
+  - structural breaks
+  - sequential quickest detection
+  - Prior-Data Fitted Networks
+  - conditional heteroskedasticity
+  - quasi-pivotal statistics
+  - sign-reflection invariance
+  - DeLong clustered inference

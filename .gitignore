@@ -1,0 +1,30 @@
+# Bytecode & Numba/PyTorch caches
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.pytest_cache/
+
+# Raw benchmark data & heavy intermediate caches (downloaded locally)
+data/
+
+# LaTeX auxiliary build artifacts
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OS & Secrets
+.DS_Store
+.env
+*token*
+.crunchdao/
+
+# Never share LaTeX source files
+*.tex
