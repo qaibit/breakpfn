@@ -5,12 +5,13 @@
   "creators": [
     {
       "name": "Hernández Balladares, Darío",
+      "orcid": "0009-0001-5306-6383",
       "affiliation": "Qaibit Research and Innovation, Paseo de la Castellana 257, 28046 Madrid, Spain"
     }
   ],
   "description": "<p>We study real-time structural break detection across large cross-sections of heterogeneous, non-stationary time series when post-break distributions are unknown ex ante. First, we prove that under cross-sectional innovation-scale heterogeneity, monotone running-maximum stopping ratchets inflate unbroken null scores at a logarithmic Euler–Mascheroni rate and drive pairwise concordance to zero asymptotically (H1). Second, we test whether pretraining a Z2 sign-reflection invariant state-space cross-attention network (BreakPFN) on a synthetic stochastic-process prior regularizes finite-sample contextual detection (H2). Third, because no finite-dimensional sufficient statistic exists under nonparametric composite alternatives, we test whether smooth raw neural filters face a sub-asymptotic representation bottleneck requiring whitened quasi-pivotal summary statistics (H3). Across 10,000 streams (5,036,517 online ticks) and a 100-stream holdout from the ADIA Lab real-time benchmark, running-maximum ratchets reduce non-grid cross-sectional weighted AUC (wTS-AUC) by 85.9 basis points (z = -8.40). Pretraining BreakPFN on 12,000 synthetic series plus Z2 Reynolds averaging lifts teacher-free non-grid accuracy by +333.1 basis points over unpretrained cross-attention to 57.58% (z = 7.96), outperforming Page-CUSUM (53.19%) and Shiryaev–Roberts (55.37%). Replacing raw exponential filters with 180 AR–GARCH whitened and rank summary statistics conditioned on pre-break pseudo-online anchors in QP-ICAN raises teacher-free accuracy to 62.09% (z = 8.27) and distilled accuracy to 64.54% (66.20% full benchmark), matching a five-branch GBDT and MLP ensemble (64.11%, p = 0.15) while delivering a 54x four-thread inference speedup (7.6 versus 411.8 minutes) relative to a multi-stage reference cascade (66.07% non-grid; 67.65% full benchmark).</p><p><strong>JEL Classification:</strong> C11, C14, C22, C45, C58, G32.</p><p><strong>Replication Archive:</strong> <a href=\"https://github.com/qaibit/breakpfn\">https://github.com/qaibit/breakpfn</a></p>",
   "access_right": "open",
-  "license": "cc-by-4.0",
+  "license": "cc-by-nc-nd-4.0",
   "language": "eng",
   "keywords": [
     "structural breaks",

@@ -5,9 +5,11 @@ authors:
   - family-names: "Hernández Balladares"
     given-names: "Darío"
     email: "d.hernandez@qaibit.com"
+    orcid: "https://orcid.org/0009-0001-5306-6383"
     affiliation: "Qaibit Research and Innovation, Paseo de la Castellana 257, 28046 Madrid, Spain"
-date-released: 2026-11-28
+date-released: 2026-11-29
 version: "1.0.0"
+doi: "10.5281/zenodo.24647105"
 license: MIT
 repository-code: "https://github.com/qaibit/breakpfn"
 keywords:

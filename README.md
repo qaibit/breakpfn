@@ -1,20 +1,25 @@
 # Amortized Contextual Inference, Ratchet Pollution, and the Quasi-Pivotal Representation Bottleneck in Cross-Sectional Structural Break Detection
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24647105.svg)](https://doi.org/10.5281/zenodo.24647105)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0001--5306--6383-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0001-5306-6383)
+[![SSRN](https://img.shields.io/badge/SSRN-7766718-1B365D)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7766718)
+
 **Official Data & Code Replication Archive**  
-**Author:** Darío Hernández Balladares (`d.hernandez@qaibit.com`)  
+**Author:** Darío Hernández Balladares (`d.hernandez@qaibit.com` · [ORCID: 0009-0001-5306-6383](https://orcid.org/0009-0001-5306-6383))  
 **Institution:** Qaibit Research and Innovation · Paseo de la Castellana 257, 28046 Madrid, Spain  
-**Manuscript & Presentation:** [`paper/econometrica_breakpfn.pdf`](paper/econometrica_breakpfn.pdf) (20 pages) · [`paper/econometrica_breakpfn_slides.pdf`](paper/econometrica_breakpfn_slides.pdf) (16:9 Beamer slides)
+**Working Paper Records:** [Zenodo DOI: `10.5281/zenodo.24647105`](https://doi.org/10.5281/zenodo.24647105) · [SSRN Abstract `7766718`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7766718)  
+**Compiled PDFs:** [`paper/econometrica_breakpfn.pdf`](paper/econometrica_breakpfn.pdf) (20 pages) · [`paper/econometrica_breakpfn_slides.pdf`](paper/econometrica_breakpfn_slides.pdf) (16:9 Beamer slides)
 
 ---
 
 ## 1. Overview
 
-This repository contains the complete source code, compiled streaming Numba/PyTorch operators, five-fold out-of-fold predictions ($5{,}036{,}517$ online ticks across $10{,}000$ series), $100$-stream holdout predictions ($50{,}983$ online ticks), series-clustered Hájek–DeLong influence-function evaluators, needed to replicate all tables, figures, and formal hypothesis tests of the paper alongside the compiled manuscript and presentation PDFs.
+This repository contains the complete source code, compiled streaming Numba/PyTorch operators, five-fold out-of-fold predictions ($5{,}036{,}517$ online ticks across $10{,}000$ series), $100$-stream holdout predictions ($50{,}983$ online ticks), and series-clustered Hájek–DeLong influence-function evaluators needed to replicate all tables, figures, and formal hypothesis tests of the paper alongside the compiled manuscript and presentation PDFs.
 
 ### Core Contributions Replicated in This Archive
-1. **Cross-Sectional Ratchet Pollution ($\mathcal{H}_1$, Proposition 1 & Figure 1):** Proves and empirically verifies that under cross-sectional null innovation-scale heterogeneity, monotone running-maximum stopping accumulators inflate unbroken null scores at a logarithmic Euler–Mascheroni rate and degrade non-grid cross-sectional `wTS-AUC` by **$-85.9	ext{ bps}$** ($z = -8.40$, $p = 4.4 	imes 10^{-17}$) on `Ref-Cascade` and **$-82.9	ext{ bps}$** ($z = -5.68$) on `QP-ICAN`.
-2. **Synthetic-Prior Contextual Regularization ($\mathcal{H}_2$, `BreakPFN`, Panel B of Table 1 & Figure 2):** Demonstrates that pretraining a selective state-space cross-attention operator (`BreakPFN`, $48$ boundary-safe Laplace–PIT channels) on a compact domain prior of $12{,}000$ synthetic stochastic processes plus exact $\mathbb{Z}_2$ Reynolds averaging (`M3`, zero teacher) eliminates unpretrained prototype overfitting (**$+333.1	ext{ bps}$** over `M2`, $z = 7.96$) and outperforms classical `Page-CUSUM` ($+438.2	ext{ bps}$) and `Shiryaev–Roberts` ($+220.8	ext{ bps}$) with exact $0.0	ext{ bps}$ sign-reflection bias.
-3. **Quasi-Pivotal Representation Bottleneck ($\mathcal{H}_3$, `QP-ICAN`, Panel C of Table 1 & Figure 3):** Shows that in sub-asymptotic monitoring regimes ($79.4\%$ of true breaks with retrospective $p_{\mathrm{KS}} > 0.05$), feeding $180$ AR–GARCH whitened and nonparametric rank/scale/dwell summary statistics conditioned on $K=16$ leak-free pre-break pseudo-online anchors into `QP-ICAN` yields **$+451.4	ext{ bps}$** without a teacher (`M5`: $62.09\%$, $z = 8.27$) and **$+548.3	ext{ bps}$** with distillation (`M6`: $64.54\%$ non-grid; $66.20\%$ full benchmark), matching a standalone five-branch GBDT+MLP ensemble (`S1`: $64.11\%$, $p = 0.15$) while delivering a **$54	imes$ four-thread CPU inference speedup** ($7.6	ext{ min}$ vs. $411.8	ext{ min}$).
+1. **Cross-Sectional Ratchet Pollution ($\mathcal{H}_1$, Proposition 1 & Figure 1):** Proves and empirically verifies that under cross-sectional null innovation-scale heterogeneity, monotone running-maximum stopping accumulators inflate unbroken null scores at a logarithmic Euler–Mascheroni rate and degrade non-grid cross-sectional `wTS-AUC` by **$-85.9\text{ bps}$** ($z = -8.40$, $p = 4.4 \times 10^{-17}$) on `Ref-Cascade` and **$-82.9\text{ bps}$** ($z = -5.68$) on `QP-ICAN`.
+2. **Synthetic-Prior Contextual Regularization ($\mathcal{H}_2$, `BreakPFN`, Panel B of Table 1 & Figure 2):** Demonstrates that pretraining a selective state-space cross-attention operator (`BreakPFN`, $48$ boundary-safe Laplace–PIT channels) on a compact domain prior of $12{,}000$ synthetic stochastic processes plus exact $\mathbb{Z}_2$ Reynolds averaging (`M3`, zero teacher) eliminates unpretrained prototype overfitting (**$+333.1\text{ bps}$** over `M2`, $z = 7.96$) and outperforms classical `Page-CUSUM` ($+438.2\text{ bps}$) and `Shiryaev–Roberts` ($+220.8\text{ bps}$) with exact $0.0\text{ bps}$ sign-reflection bias.
+3. **Quasi-Pivotal Representation Bottleneck ($\mathcal{H}_3$, `QP-ICAN`, Panel C of Table 1 & Figure 3):** Shows that in sub-asymptotic monitoring regimes ($79.4\%$ of true breaks with retrospective $p_{\mathrm{KS}} > 0.05$), feeding $180$ AR–GARCH whitened and nonparametric rank/scale/dwell summary statistics conditioned on $K=16$ leak-free pre-break pseudo-online anchors into `QP-ICAN` yields **$+451.4\text{ bps}$** without a teacher (`M5`: $62.09\%$, $z = 8.27$) and **$+548.3\text{ bps}$** with distillation (`M6`: $64.54\%$ non-grid; $66.20\%$ full benchmark), matching a standalone five-branch GBDT+MLP ensemble (`S1`: $64.11\%$, $p = 0.15$) while delivering a **$54\times$ four-thread CPU inference speedup** ($7.6\text{ min}$ vs. $411.8\text{ min}$).
 
 ---
 
@@ -133,11 +138,12 @@ To re-extract every feature channel from raw time series and retrain `BreakPFN` 
 ```bibtex
 @techreport{hernandez2026breakpfn,
   title       = {Amortized Contextual Inference, Ratchet Pollution, and the Quasi-Pivotal Representation Bottleneck in Cross-Sectional Structural Break Detection},
-  author      = {Hern{'a}ndez Balladares, Dar{'i}o},
+  author      = {Hern{\'a}ndez Balladares, Dar{\'i}o},
   institution = {Qaibit Research and Innovation},
   address     = {Madrid, Spain},
   year        = {2026},
   month       = nov,
-  url         = {https://github.com/qaibit/breakpfn}
+  doi         = {10.5281/zenodo.24647105},
+  url         = {https://doi.org/10.5281/zenodo.24647105}
 }
 ```
